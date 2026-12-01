@@ -84,4 +84,4 @@ UCSD 服务器（1×GTX 1080 Ti）上跑了 5 个调优配置：LiveRec‑d256 .
 
 - 候选集 = 当前步有任何人在看的主播。test 约 30% 的查询中，目标主播只靠查询用户自己的记录证明在线，这是数据集固有的泄漏。"test 有旁人佐证"列排除了这些查询（51,814 个）：最终模型 .6426，REP‑32 .4918。
 - 基础模型都是单次随机种子，0.002 以内的差异不应解读。LightGCN、MF‑BPR 用静态用户向量，不随窗口更新。
-- `results/ckpt/` 和 `results/scores/` 没有上传（2 GB 以上，MF‑BPR.npz 单文件 137 MB 超过 GitHub 上限）；`rerank/*.npy` 也未上传。复现顺序：`run_models.py` → `export_scores.py` → `run_stage2.sh` → `final_eval.py`。
+- 权重（`results/ckpt/`）、打分数组（`results/scores/`）和重排预测（`results/rerank/*.npy`）用 Git LFS 存放，合计约 6.6 GB；只要代码和表格时用 `GIT_LFS_SKIP_SMUDGE=1 git clone`。复现顺序：`run_models.py` → `export_scores.py` → `run_stage2.sh` → `final_eval.py`。

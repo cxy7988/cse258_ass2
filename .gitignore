@@ -1,8 +1,6 @@
 .DS_Store
 .claude/
 100k_a.csv
-results/ckpt/
 results/scores/
 __pycache__/
 results/server/
-results/rerank/*.npy
