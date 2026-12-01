@@ -10,7 +10,12 @@ import numpy as np, pandas as pd, scipy.sparse as sp, numba as nb
 K = 10; SEED = 0
 
 def load():
-    d = pd.read_csv('100k_a.csv', header=None, names=['u','sid','s','a','b'])
+    if os.path.exists('100k_a.csv'):
+        d = pd.read_csv('100k_a.csv', header=None, names=['u','sid','s','a','b'])
+    else:   # fresh clone: rebuild the original file order from the exported split
+        d = pd.concat([pd.read_csv(f'data_split/{n}.csv.gz') for n in ('train','val','test')])
+        d = d.sort_values('row').reset_index(drop=True).drop(columns='row')
+        d.columns = ['u','sid','s','a','b']
     d['o'] = np.arange(len(d))
     d['u'] = pd.factorize(d.u)[0]; d['i'] = pd.factorize(d.s)[0]
     return d.sort_values(['a','o'], kind='stable').reset_index(drop=True)[['u','i','a']]
