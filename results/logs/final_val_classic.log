@@ -1,0 +1,48 @@
+
+== val / all
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.3456  0.8178      0.5944      0.9653   0.5741 72707     0.6023
+ TF-IDF 0.3891  0.8134      0.5615      0.9797   0.5949 72707     0.6023
+Jaccard 0.3672  0.7972      0.5108      0.9863   0.5765 72707     0.6023
+
+== val / last_per_user
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.4041  0.8467      0.6091      0.9738   0.6225 33859     0.6515
+ TF-IDF 0.4568  0.8458      0.5849      0.9854   0.6488 33859     0.6515
+Jaccard 0.4384  0.8313      0.5338      0.9904   0.6331 33859     0.6515
+
+== val / seen_by_others
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.3576  0.8535      0.6451      0.9716   0.5984 50956     0.6383
+ TF-IDF 0.3739  0.8423      0.6035      0.9776   0.6012 50956     0.6383
+Jaccard 0.3718  0.8350      0.5635      0.9888   0.5979 50956     0.6383
+      a                  b  metric    diff    lo95    hi95
+   FPMC      REP (last 32) NDCG@10  0.0931  0.0903  0.0958
+   FPMC      REP (last 32)  Hit@10  0.2157  0.2119  0.2197
+   FPMC REP (full history) NDCG@10  0.0477  0.0453  0.0502
+   FPMC REP (full history)  Hit@10  0.1348  0.1315  0.1381
+   FPMC             MF-BPR NDCG@10 -0.0085 -0.0096 -0.0073
+   FPMC             MF-BPR  Hit@10 -0.0044 -0.0059 -0.0029
+   FPMC            LiveRec NDCG@10 -0.0411 -0.0433 -0.0389
+   FPMC            LiveRec  Hit@10 -0.0042 -0.0067 -0.0018
+ TF-IDF      REP (last 32) NDCG@10  0.1140  0.1113  0.1162
+ TF-IDF      REP (last 32)  Hit@10  0.2113  0.2076  0.2149
+ TF-IDF REP (full history) NDCG@10  0.0686  0.0662  0.0709
+ TF-IDF REP (full history)  Hit@10  0.1304  0.1268  0.1339
+ TF-IDF             MF-BPR NDCG@10  0.0124  0.0105  0.0144
+ TF-IDF             MF-BPR  Hit@10 -0.0088 -0.0109 -0.0066
+ TF-IDF            LiveRec NDCG@10 -0.0203 -0.0221 -0.0185
+ TF-IDF            LiveRec  Hit@10 -0.0086 -0.0109 -0.0064
+Jaccard      REP (last 32) NDCG@10  0.0956  0.0932  0.0977
+Jaccard      REP (last 32)  Hit@10  0.1951  0.1916  0.1985
+Jaccard REP (full history) NDCG@10  0.0502  0.0479  0.0526
+Jaccard REP (full history)  Hit@10  0.1143  0.1108  0.1177
+Jaccard             MF-BPR NDCG@10 -0.0060 -0.0080 -0.0040
+Jaccard             MF-BPR  Hit@10 -0.0250 -0.0272 -0.0227
+Jaccard            LiveRec NDCG@10 -0.0387 -0.0406 -0.0367
+Jaccard            LiveRec  Hit@10 -0.0248 -0.0272 -0.0226
+FPMC tuning 0.57405 vs now 0.57405
+TF-IDF tuning 0.59489 vs now 0.59489
+Jaccard tuning 0.57653 vs now 0.57653
+published MF-BPR / LiveRec val ranks reproduced
+FINAL_DONE

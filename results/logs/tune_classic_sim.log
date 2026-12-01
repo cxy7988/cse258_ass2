@@ -1,0 +1,52 @@
+Jaccard k=20 mode=distinct weight=none Hit@1=0.3216 Hit@10=0.7798 Hit@10-new=0.4538 Hit@10-rep=0.9951 NDCG@10=0.5458
+Jaccard k=20 mode=count weight=none Hit@1=0.3614 Hit@10=0.7771 Hit@10-new=0.4535 Hit@10-rep=0.9908 NDCG@10=0.5640
+Jaccard k=20 mode=max weight=none Hit@1=0.2741 Hit@10=0.7719 Hit@10-new=0.4276 Hit@10-rep=0.9991 NDCG@10=0.5197
+Jaccard k=100 mode=distinct weight=none Hit@1=0.3293 Hit@10=0.7976 Hit@10-new=0.5019 Hit@10-rep=0.9929 NDCG@10=0.5580
+Jaccard k=100 mode=count weight=none Hit@1=0.3666 Hit@10=0.7919 Hit@10-new=0.5002 Hit@10-rep=0.9845 NDCG@10=0.5738
+Jaccard k=100 mode=max weight=none Hit@1=0.2766 Hit@10=0.7851 Hit@10-new=0.4607 Hit@10-rep=0.9992 NDCG@10=0.5256
+Jaccard k=None mode=distinct weight=none Hit@1=0.3323 Hit@10=0.8027 Hit@10-new=0.5128 Hit@10-rep=0.9941 NDCG@10=0.5615
+Jaccard k=None mode=count weight=none Hit@1=0.3672 Hit@10=0.7972 Hit@10-new=0.5108 Hit@10-rep=0.9863 NDCG@10=0.5765
+Jaccard k=None mode=max weight=none Hit@1=0.2766 Hit@10=0.7859 Hit@10-new=0.4627 Hit@10-rep=0.9994 NDCG@10=0.5259
+TF-IDF k=20 mode=distinct weight=none Hit@1=0.3286 Hit@10=0.7756 Hit@10-new=0.4556 Hit@10-rep=0.9869 NDCG@10=0.5440
+TF-IDF k=20 mode=distinct weight=idf Hit@1=0.3510 Hit@10=0.7832 Hit@10-new=0.4701 Hit@10-rep=0.9899 NDCG@10=0.5622
+TF-IDF k=20 mode=count weight=none Hit@1=0.3589 Hit@10=0.7728 Hit@10-new=0.4599 Hit@10-rep=0.9794 NDCG@10=0.5579
+TF-IDF k=20 mode=count weight=idf Hit@1=0.3782 Hit@10=0.7813 Hit@10-new=0.4717 Hit@10-rep=0.9856 NDCG@10=0.5740
+TF-IDF k=20 mode=max weight=none Hit@1=0.2762 Hit@10=0.7716 Hit@10-new=0.4266 Hit@10-rep=0.9994 NDCG@10=0.5204
+TF-IDF k=20 mode=max weight=idf Hit@1=0.3283 Hit@10=0.7804 Hit@10-new=0.4516 Hit@10-rep=0.9975 NDCG@10=0.5492
+TF-IDF k=100 mode=distinct weight=none Hit@1=0.3393 Hit@10=0.7980 Hit@10-new=0.5260 Hit@10-rep=0.9777 NDCG@10=0.5602
+TF-IDF k=100 mode=distinct weight=idf Hit@1=0.3644 Hit@10=0.8109 Hit@10-new=0.5490 Hit@10-rep=0.9838 NDCG@10=0.5813
+TF-IDF k=100 mode=count weight=none Hit@1=0.3677 Hit@10=0.7915 Hit@10-new=0.5275 Hit@10-rep=0.9659 NDCG@10=0.5719
+TF-IDF k=100 mode=count weight=idf Hit@1=0.3865 Hit@10=0.8061 Hit@10-new=0.5482 Hit@10-rep=0.9764 NDCG@10=0.5899
+TF-IDF k=100 mode=max weight=none Hit@1=0.2771 Hit@10=0.7882 Hit@10-new=0.4684 Hit@10-rep=0.9994 NDCG@10=0.5273
+TF-IDF k=100 mode=max weight=idf Hit@1=0.3295 Hit@10=0.8020 Hit@10-new=0.5060 Hit@10-rep=0.9975 NDCG@10=0.5582
+TF-IDF k=None mode=distinct weight=none Hit@1=0.3429 Hit@10=0.8062 Hit@10-new=0.5411 Hit@10-rep=0.9812 NDCG@10=0.5660
+TF-IDF k=None mode=distinct weight=idf Hit@1=0.3673 Hit@10=0.8184 Hit@10-new=0.5630 Hit@10-rep=0.9870 NDCG@10=0.5866
+TF-IDF k=None mode=count weight=none Hit@1=0.3699 Hit@10=0.8002 Hit@10-new=0.5422 Hit@10-rep=0.9705 NDCG@10=0.5773
+TF-IDF k=None mode=count weight=idf Hit@1=0.3891 Hit@10=0.8134 Hit@10-new=0.5615 Hit@10-rep=0.9797 NDCG@10=0.5949
+TF-IDF k=None mode=max weight=none Hit@1=0.2796 Hit@10=0.7898 Hit@10-new=0.4725 Hit@10-rep=0.9994 NDCG@10=0.5285
+TF-IDF k=None mode=max weight=idf Hit@1=0.3294 Hit@10=0.8036 Hit@10-new=0.5099 Hit@10-rep=0.9975 NDCG@10=0.5588
+{
+ "Jaccard": {
+  "model": "Jaccard",
+  "k": 0,
+  "mode": "count",
+  "weight": "none",
+  "Hit@1": 0.3672273646,
+  "Hit@10": 0.7972272271,
+  "Hit@10-new": 0.5108075393,
+  "Hit@10-rep": 0.9863445378,
+  "NDCG@10": 0.5765338869
+ },
+ "TF-IDF": {
+  "model": "TF-IDF",
+  "k": 0,
+  "mode": "count",
+  "weight": "idf",
+  "Hit@1": 0.3890684528,
+  "Hit@10": 0.8133879819,
+  "Hit@10-new": 0.5614732838,
+  "Hit@10-rep": 0.9797223237,
+  "NDCG@10": 0.5948864093
+ }
+} 
+TUNE_DONE

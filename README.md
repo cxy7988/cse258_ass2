@@ -25,6 +25,7 @@
 | `seqdata.py` | 为每条记录取最近 32 条历史，按时间步组成训练 batch |
 | `evaluation.py` | 排序与指标（Hit@1、Hit@10、Hit@10‑new、Hit@10‑rep、NDCG@10） |
 | `baselines.py` | REP（个人历史）、POP、POP‑live、MF‑BPR |
+| `classic.py` | FPMC、TF-IDF、Jaccard |
 | `models.py` | 神经网络模型：GRU4Rec、NARM、SASRec、FMLP‑Rec、RepeatNet、LiveRec、DIN、LightGCN |
 | `zoo.py` | 载入训练好的模型，给（查询，在线主播）打分 |
 | `stack.py` | 处理导出的分数：名次、指标、按查询标准化 |
@@ -45,6 +46,7 @@
 | `ablate_rerank.py` | 重排的特征和候选池消融 |
 | `run_ablation.sh` | 基础模型消融（历史长度、时间信息、不过滤主播） |
 | `run_stage2.sh` | 依次跑融合、重排、调优、消融 |
+| `check_classic.py`、`tune_classic.py`、`final_classic.py` | FPMC / TF-IDF / Jaccard：核对、val 调参、最终评估（不进融合和重排） |
 | `final_eval.py` | 最终评估；`test` 的结果已存在时拒绝重跑 |
 
 ### `data/`
@@ -70,6 +72,7 @@
 |---|---|
 | `SUMMARY.md` | 结果总结，先看这个 |
 | `final_test.csv`、`final_val.csv` | 所有模型的最终指标；`*_bootstrap.csv` 是差值的置信区间，`*_ranks.npz` 是每个查询的名次 |
+| `final_*_classic.csv`、`chosen_classic.json`、`val_tuning_sim.csv`、`val_tuning_fpmc.csv` | FPMC、TF-IDF、Jaccard 的结果、选中的配置和调参记录 |
 | `models/` | 每个基础模型的 val 指标和逐轮记录（SLIST、iALS 已弃用，只留下指标） |
 | `models_abl/`、`tune/` | 基础模型消融、调优结果 |
 | `val_window.csv` | 滑动窗口 8/16/24/32 的比较 |
@@ -109,3 +112,4 @@ pip install -r requirements.txt
 4. `python export_scores.py rerank LiveRec RepeatNet DIN FMLP-Rec SASRec NARM GRU4Rec LightGCN MF-BPR`，再把 `rerank` 换成 `val`、`test` 各跑一次
 5. `./run_stage2.sh`
 6. `python final_eval.py val`，然后 `python final_eval.py test`
+7. `python tune_classic.py`，然后 `python final_classic.py val`、`python final_classic.py test`（依赖第 6 步的名次文件）

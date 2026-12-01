@@ -1,0 +1,44 @@
+
+== test / all
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.3282  0.8100      0.5859      0.9568   0.5609 74370     0.6042
+ TF-IDF 0.3791  0.8134      0.5593      0.9798   0.5881 74370     0.6042
+Jaccard 0.3583  0.7948      0.5029      0.9861   0.5697 74370     0.6042
+
+== test / last_per_user
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.3813  0.8363      0.6009      0.9656   0.6054 34609     0.6454
+ TF-IDF 0.4402  0.8429      0.5802      0.9872   0.6375 34609     0.6454
+Jaccard 0.4222  0.8256      0.5242      0.9912   0.6215 34609     0.6454
+
+== test / seen_by_others
+  model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share
+   FPMC 0.3324  0.8416      0.6288      0.9662   0.5795 51814     0.6309
+ TF-IDF 0.3568  0.8346      0.5906      0.9773   0.5870 51814     0.6309
+Jaccard 0.3540  0.8250      0.5464      0.9881   0.5828 51814     0.6309
+      a                  b  metric    diff    lo95    hi95
+   FPMC      REP (last 32) NDCG@10  0.0824  0.0795  0.0853
+   FPMC      REP (last 32)  Hit@10  0.2060  0.2023  0.2099
+   FPMC REP (full history) NDCG@10  0.0363  0.0339  0.0387
+   FPMC REP (full history)  Hit@10  0.1245  0.1210  0.1279
+   FPMC             MF-BPR NDCG@10 -0.0072 -0.0083 -0.0061
+   FPMC             MF-BPR  Hit@10 -0.0046 -0.0061 -0.0031
+   FPMC            LiveRec NDCG@10 -0.0486 -0.0505 -0.0465
+   FPMC            LiveRec  Hit@10 -0.0091 -0.0115 -0.0066
+ TF-IDF      REP (last 32) NDCG@10  0.1096  0.1072  0.1121
+ TF-IDF      REP (last 32)  Hit@10  0.2094  0.2057  0.2132
+ TF-IDF REP (full history) NDCG@10  0.0635  0.0611  0.0660
+ TF-IDF REP (full history)  Hit@10  0.1279  0.1243  0.1313
+ TF-IDF             MF-BPR NDCG@10  0.0200  0.0178  0.0221
+ TF-IDF             MF-BPR  Hit@10 -0.0012 -0.0037  0.0012
+ TF-IDF            LiveRec NDCG@10 -0.0214 -0.0231 -0.0194
+ TF-IDF            LiveRec  Hit@10 -0.0057 -0.0079 -0.0034
+Jaccard      REP (last 32) NDCG@10  0.0911  0.0889  0.0934
+Jaccard      REP (last 32)  Hit@10  0.1909  0.1873  0.1945
+Jaccard REP (full history) NDCG@10  0.0451  0.0428  0.0474
+Jaccard REP (full history)  Hit@10  0.1094  0.1057  0.1128
+Jaccard             MF-BPR NDCG@10  0.0016 -0.0005  0.0038
+Jaccard             MF-BPR  Hit@10 -0.0197 -0.0222 -0.0172
+Jaccard            LiveRec NDCG@10 -0.0398 -0.0418 -0.0378
+Jaccard            LiveRec  Hit@10 -0.0242 -0.0265 -0.0218
+FINAL_DONE

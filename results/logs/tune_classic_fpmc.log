@@ -1,0 +1,56 @@
+FPMC dim=32 reg=0.01 live_neg=False best_epoch=125 Hit@1=0.1810 Hit@10=0.5787 Hit@10-new=0.3827 Hit@10-rep=0.7081 NDCG@10=0.3612 187s
+FPMC dim=32 reg=0.0001 live_neg=False best_epoch=150 Hit@1=0.1809 Hit@10=0.5919 Hit@10-new=0.3750 Hit@10-rep=0.7351 NDCG@10=0.3684 201s
+FPMC dim=32 reg=0.001 live_neg=False best_epoch=150 Hit@1=0.2010 Hit@10=0.6167 Hit@10-new=0.4006 Hit@10-rep=0.7593 NDCG@10=0.3915 202s
+FPMC dim=32 reg=0.01 live_neg=True best_epoch=120 Hit@1=0.2603 Hit@10=0.7603 Hit@10-new=0.5615 Hit@10-rep=0.8915 NDCG@10=0.4917 232s
+FPMC dim=32 reg=0.0001 live_neg=True best_epoch=150 Hit@1=0.2857 Hit@10=0.7610 Hit@10-new=0.5296 Hit@10-rep=0.9138 NDCG@10=0.5106 258s
+FPMC dim=32 reg=0.001 live_neg=True best_epoch=150 Hit@1=0.2930 Hit@10=0.7794 Hit@10-new=0.5577 Hit@10-rep=0.9259 NDCG@10=0.5234 259s
+FPMC dim=64 reg=0.0001 live_neg=False best_epoch=150 Hit@1=0.2073 Hit@10=0.6252 Hit@10-new=0.3938 Hit@10-rep=0.7779 NDCG@10=0.3992 251s
+FPMC dim=64 reg=0.001 live_neg=False best_epoch=150 Hit@1=0.2195 Hit@10=0.6435 Hit@10-new=0.4151 Hit@10-rep=0.7943 NDCG@10=0.4151 250s
+FPMC dim=64 reg=0.0001 live_neg=True best_epoch=150 Hit@1=0.3199 Hit@10=0.7860 Hit@10-new=0.5489 Hit@10-rep=0.9426 NDCG@10=0.5435 306s
+FPMC dim=64 reg=0.01 live_neg=False best_epoch=145 Hit@1=0.1915 Hit@10=0.6055 Hit@10-new=0.4043 Hit@10-rep=0.7384 NDCG@10=0.3797 251s
+FPMC dim=64 reg=0.01 live_neg=True best_epoch=110 Hit@1=0.2760 Hit@10=0.7759 Hit@10-new=0.5751 Hit@10-rep=0.9084 NDCG@10=0.5094 255s
+FPMC dim=64 reg=0.001 live_neg=True best_epoch=150 Hit@1=0.3268 Hit@10=0.8063 Hit@10-new=0.5825 Hit@10-rep=0.9542 NDCG@10=0.5568 306s
+FPMC dim=128 reg=0.0001 live_neg=False best_epoch=150 Hit@1=0.2244 Hit@10=0.6481 Hit@10-new=0.4064 Hit@10-rep=0.8076 NDCG@10=0.4204 377s
+FPMC dim=128 reg=0.0001 live_neg=True best_epoch=150 Hit@1=0.3371 Hit@10=0.7975 Hit@10-new=0.5576 Hit@10-rep=0.9558 NDCG@10=0.5599 420s
+FPMC dim=128 reg=0.001 live_neg=False best_epoch=150 Hit@1=0.2366 Hit@10=0.6610 Hit@10-new=0.4237 Hit@10-rep=0.8178 NDCG@10=0.4334 376s
+FPMC dim=128 reg=0.01 live_neg=False best_epoch=150 Hit@1=0.2034 Hit@10=0.6209 Hit@10-new=0.4143 Hit@10-rep=0.7573 NDCG@10=0.3944 376s
+FPMC dim=128 reg=0.01 live_neg=True best_epoch=125 Hit@1=0.2856 Hit@10=0.7870 Hit@10-new=0.5853 Hit@10-rep=0.9202 NDCG@10=0.5202 385s
+FPMC dim=128 reg=0.001 live_neg=True best_epoch=150 Hit@1=0.3456 Hit@10=0.8178 Hit@10-new=0.5944 Hit@10-rep=0.9653 NDCG@10=0.5741 416s
+{
+ "Jaccard": {
+  "model": "Jaccard",
+  "k": 0,
+  "mode": "count",
+  "weight": "none",
+  "Hit@1": 0.3672273646,
+  "Hit@10": 0.7972272271,
+  "Hit@10-new": 0.5108075393,
+  "Hit@10-rep": 0.9863445378,
+  "NDCG@10": 0.5765338869
+ },
+ "TF-IDF": {
+  "model": "TF-IDF",
+  "k": 0,
+  "mode": "count",
+  "weight": "idf",
+  "Hit@1": 0.3890684528,
+  "Hit@10": 0.8133879819,
+  "Hit@10-new": 0.5614732838,
+  "Hit@10-rep": 0.9797223237,
+  "NDCG@10": 0.5948864093
+ },
+ "FPMC": {
+  "model": "FPMC",
+  "dim": 128,
+  "reg": 0.001,
+  "lr": 0.05,
+  "live_neg": true,
+  "epoch": 150,
+  "Hit@1": 0.3455650763,
+  "Hit@10": 0.8178029626,
+  "Hit@10-new": 0.5944319557,
+  "Hit@10-rep": 0.965290464,
+  "NDCG@10": 0.5740528578
+ }
+} 
+TUNE_DONE
