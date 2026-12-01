@@ -1,6 +1,5 @@
 .DS_Store
 .claude/
 100k_a.csv
-results/scores/
 __pycache__/
 results/server/
