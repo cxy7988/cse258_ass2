@@ -1,0 +1,12 @@
+test LiveRec 3s
+test RepeatNet 3s
+test DIN 28s
+test FMLP-Rec 2s
+test SASRec 2s
+test NARM 3s
+test GRU4Rec 3s
+test LightGCN 1s
+test SLIST 6s
+test MF-BPR 1s
+test iALS 0s
+EXPORT_DONE

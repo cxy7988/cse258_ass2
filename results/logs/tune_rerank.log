@@ -1,0 +1,17 @@
+LambdaRank L31 lr0.05 md200 {'Hit@1': 0.4534, 'Hit@10': 0.8598, 'Hit@10-new': 0.6514, 'Hit@10-rep': 0.9975, 'NDCG@10': 0.6552} 28s
+LambdaRank L63 lr0.03 md200 {'Hit@1': 0.4534, 'Hit@10': 0.8596, 'Hit@10-new': 0.651, 'Hit@10-rep': 0.9972, 'NDCG@10': 0.6551} 42s
+LambdaRank L127 lr0.05 md200 {'Hit@1': 0.4526, 'Hit@10': 0.8598, 'Hit@10-new': 0.6517, 'Hit@10-rep': 0.9971, 'NDCG@10': 0.6548} 29s
+LambdaRank L63 lr0.05 md50 {'Hit@1': 0.4528, 'Hit@10': 0.8595, 'Hit@10-new': 0.6506, 'Hit@10-rep': 0.9974, 'NDCG@10': 0.6548} 26s
+LambdaRank L63 lr0.03 md500 {'Hit@1': 0.4533, 'Hit@10': 0.8597, 'Hit@10-new': 0.6516, 'Hit@10-rep': 0.9972, 'NDCG@10': 0.6552} 45s
+LambdaRank truncation30 {'Hit@1': 0.4533, 'Hit@10': 0.8599, 'Hit@10-new': 0.652, 'Hit@10-rep': 0.9971, 'NDCG@10': 0.6553} 34s
+PRM e20 lr5e-4 {'Hit@1': 0.4534, 'Hit@10': 0.8593, 'Hit@10-new': 0.6509, 'Hit@10-rep': 0.9968, 'NDCG@10': 0.655} 49s
+PRM e20 lr2e-3 bs1024 {'Hit@1': 0.4543, 'Hit@10': 0.8588, 'Hit@10-new': 0.6506, 'Hit@10-rep': 0.9963, 'NDCG@10': 0.6554} 45s
+MLP listwise e20 {'Hit@1': 0.4523, 'Hit@10': 0.8587, 'Hit@10-new': 0.6488, 'Hit@10-rep': 0.9974, 'NDCG@10': 0.6541} 12s
+DeepFM e20 {'Hit@1': 0.4525, 'Hit@10': 0.8588, 'Hit@10-new': 0.649, 'Hit@10-rep': 0.9973, 'NDCG@10': 0.6542} 58s
+LightGBM binary L127 {'Hit@1': 0.4498, 'Hit@10': 0.8593, 'Hit@10-new': 0.6506, 'Hit@10-rep': 0.9971, 'NDCG@10': 0.6534} 147s
+PRM e12 default {'Hit@1': 0.4542, 'Hit@10': 0.8592, 'Hit@10-new': 0.6505, 'Hit@10-rep': 0.997, 'NDCG@10': 0.6554} 52s
+ENSEMBLE top2 {'Hit@1': 0.4547, 'Hit@10': 0.8596, 'Hit@10-new': 0.6519, 'Hit@10-rep': 0.9968, 'NDCG@10': 0.6558}
+ENSEMBLE top3 {'Hit@1': 0.4557, 'Hit@10': 0.8598, 'Hit@10-new': 0.652, 'Hit@10-rep': 0.9971, 'NDCG@10': 0.6566}
+ENSEMBLE top4 {'Hit@1': 0.4556, 'Hit@10': 0.8601, 'Hit@10-new': 0.6522, 'Hit@10-rep': 0.9974, 'NDCG@10': 0.6567}
+ENSEMBLE top6 {'Hit@1': 0.4555, 'Hit@10': 0.86, 'Hit@10-new': 0.6521, 'Hit@10-rep': 0.9973, 'NDCG@10': 0.6565}
+DONE

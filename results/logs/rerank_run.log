@@ -1,0 +1,13 @@
+features (4409394, 35) 9s; pool recall rerank 0.9515 val 0.9482
+stage1 {'Hit@1': np.float64(0.4344), 'Hit@10': np.float64(0.8453), 'Hit@10-new': np.float64(0.6248), 'Hit@10-rep': np.float64(0.9908), 'NDCG@10': np.float64(0.6372)}
+Linear (listwise) {'Hit@1': np.float64(0.4405), 'Hit@10': np.float64(0.8534), 'Hit@10-new': np.float64(0.644), 'Hit@10-rep': np.float64(0.9916), 'NDCG@10': np.float64(0.6448)} 5s
+LightGBM binary {'Hit@1': np.float64(0.4501), 'Hit@10': np.float64(0.8595), 'Hit@10-new': np.float64(0.651), 'Hit@10-rep': np.float64(0.9971), 'NDCG@10': np.float64(0.6534)} 99s
+LightGBM LambdaRank {'Hit@1': np.float64(0.4534), 'Hit@10': np.float64(0.8599), 'Hit@10-new': np.float64(0.6519), 'Hit@10-rep': np.float64(0.9973), 'NDCG@10': np.float64(0.6553)} 29s
+LightGBM XE-NDCG {'Hit@1': np.float64(0.4516), 'Hit@10': np.float64(0.8575), 'Hit@10-new': np.float64(0.6469), 'Hit@10-rep': np.float64(0.9965), 'NDCG@10': np.float64(0.6535)} 22s
+HistGradientBoosting {'Hit@1': np.float64(0.4493), 'Hit@10': np.float64(0.8588), 'Hit@10-new': np.float64(0.6499), 'Hit@10-rep': np.float64(0.9968), 'NDCG@10': np.float64(0.6526)} 23s
+MLP pointwise {'Hit@1': np.float64(0.4453), 'Hit@10': np.float64(0.8571), 'Hit@10-new': np.float64(0.6445), 'Hit@10-rep': np.float64(0.9975), 'NDCG@10': np.float64(0.6496)} 9s
+MLP listwise {'Hit@1': np.float64(0.4525), 'Hit@10': np.float64(0.8588), 'Hit@10-new': np.float64(0.6489), 'Hit@10-rep': np.float64(0.9974), 'NDCG@10': np.float64(0.6543)} 9s
+RankNet {'Hit@1': np.float64(0.4504), 'Hit@10': np.float64(0.8585), 'Hit@10-new': np.float64(0.6491), 'Hit@10-rep': np.float64(0.9968), 'NDCG@10': np.float64(0.653)} 9s
+DCN-v2 {'Hit@1': np.float64(0.4538), 'Hit@10': np.float64(0.8587), 'Hit@10-new': np.float64(0.65), 'Hit@10-rep': np.float64(0.9964), 'NDCG@10': np.float64(0.6546)} 13s
+DeepFM {'Hit@1': np.float64(0.4522), 'Hit@10': np.float64(0.859), 'Hit@10-new': np.float64(0.6494), 'Hit@10-rep': np.float64(0.9974), 'NDCG@10': np.float64(0.6542)} 36s
+PRM (transformer) {'Hit@1': np.float64(0.4542), 'Hit@10': np.float64(0.8592), 'Hit@10-new': np.float64(0.6505), 'Hit@10-rep': np.float64(0.997), 'NDCG@10': np.float64(0.6554)} 53s

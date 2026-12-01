@@ -1,0 +1,47 @@
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+        model         slice  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10     n  rep_share  window
+ REP window=8           all 0.2536  0.3720         0.0      1.0000   0.3226 72707     0.3720       8
+ REP window=8 last_per_user 0.3207  0.4466         0.0      1.0000   0.3947 33859     0.4466       8
+REP window=16           all 0.3037  0.5008         0.0      1.0000   0.4139 72707     0.5008      16
+REP window=16 last_per_user 0.3741  0.5692         0.0      1.0000   0.4843 33859     0.5692      16
+REP window=24           all 0.3255  0.5654         0.0      0.9999   0.4571 72707     0.5654      24
+REP window=24 last_per_user 0.3955  0.6226         0.0      1.0000   0.5220 33859     0.6226      24
+REP window=32           all 0.3383  0.6021         0.0      0.9996   0.4809 72707     0.6023      32
+REP window=32 last_per_user 0.4078  0.6515         0.0      1.0000   0.5419 33859     0.6515      32
+chosen window: 32
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+MF-BPR dim=32 reg=0.01 live_neg=False best_epoch=65 NDCG=0.3753 H1=0.1872 H10=0.5995 new=0.3960 rep=0.7339 44s
+MF-BPR dim=32 reg=0.001 live_neg=False best_epoch=115 NDCG=0.4102 H1=0.2056 H10=0.6531 new=0.4238 rep=0.8045 71s
+MF-BPR dim=32 reg=0.0001 live_neg=False best_epoch=150 NDCG=0.3852 H1=0.1813 H10=0.6314 new=0.3938 rep=0.7883 81s
+MF-BPR dim=32 reg=0.01 live_neg=True best_epoch=120 NDCG=0.4875 H1=0.2559 H10=0.7571 new=0.5574 rep=0.8889 123s
+MF-BPR dim=32 reg=0.001 live_neg=True best_epoch=120 NDCG=0.5242 H1=0.2919 H10=0.7819 new=0.5601 rep=0.9283 123s
+MF-BPR dim=32 reg=0.0001 live_neg=True best_epoch=150 NDCG=0.5264 H1=0.2961 H10=0.7799 new=0.5473 rep=0.9335 137s
+MF-BPR dim=64 reg=0.0001 live_neg=False best_epoch=150 NDCG=0.4346 H1=0.2212 H10=0.6843 new=0.4259 rep=0.8548 123s
+MF-BPR dim=64 reg=0.01 live_neg=False best_epoch=70 NDCG=0.3941 H1=0.1991 H10=0.6235 new=0.4152 rep=0.7611 70s
+MF-BPR dim=64 reg=0.001 live_neg=False best_epoch=150 NDCG=0.4542 H1=0.2395 H10=0.7022 new=0.4590 rep=0.8627 123s
+MF-BPR dim=64 reg=0.0001 live_neg=True best_epoch=150 NDCG=0.5635 H1=0.3374 H10=0.8048 new=0.5695 rep=0.9602 163s
+MF-BPR dim=64 reg=0.01 live_neg=True best_epoch=120 NDCG=0.5070 H1=0.2733 H10=0.7745 new=0.5730 rep=0.9075 147s
+MF-BPR dim=64 reg=0.001 live_neg=True best_epoch=150 NDCG=0.5642 H1=0.3339 H10=0.8125 new=0.5913 rep=0.9585 164s
+MF-BPR dim=128 reg=0.0001 live_neg=False best_epoch=150 NDCG=0.4687 H1=0.2536 H10=0.7139 new=0.4431 rep=0.8927 156s
+MF-BPR dim=128 reg=0.001 live_neg=False best_epoch=150 NDCG=0.4795 H1=0.2654 H10=0.7234 new=0.4708 rep=0.8901 157s
+MF-BPR dim=128 reg=0.01 live_neg=False best_epoch=75 NDCG=0.4103 H1=0.2144 H10=0.6397 new=0.4271 rep=0.7801 94s
+MF-BPR dim=128 reg=0.0001 live_neg=True best_epoch=150 NDCG=0.5818 H1=0.3591 H10=0.8147 new=0.5793 rep=0.9701 191s
+MF-BPR dim=128 reg=0.01 live_neg=True best_epoch=90 NDCG=0.5140 H1=0.2798 H10=0.7809 new=0.5776 rep=0.9151 134s
+MF-BPR dim=128 reg=0.001 live_neg=True best_epoch=150 NDCG=0.5825 H1=0.3559 H10=0.8222 new=0.6004 rep=0.9686 191s
+FPMC dim=32 reg=0.0001 live_neg=False best_epoch=150 NDCG=0.3684 H1=0.1809 H10=0.5919 new=0.3750 rep=0.7351 128s
+FPMC dim=32 reg=0.001 live_neg=False best_epoch=150 NDCG=0.3915 H1=0.2010 H10=0.6167 new=0.4006 rep=0.7593 127s
+FPMC dim=32 reg=0.0001 live_neg=True best_epoch=150 NDCG=0.5106 H1=0.2857 H10=0.7610 new=0.5296 rep=0.9138 167s
+FPMC dim=32 reg=0.01 live_neg=False best_epoch=125 NDCG=0.3612 H1=0.1810 H10=0.5787 new=0.3827 rep=0.7081 118s
+FPMC dim=32 reg=0.001 live_neg=True best_epoch=150 NDCG=0.5234 H1=0.2930 H10=0.7794 new=0.5577 rep=0.9259 166s
+FPMC dim=32 reg=0.01 live_neg=True best_epoch=120 NDCG=0.4917 H1=0.2603 H10=0.7603 new=0.5615 rep=0.8915 150s
+FPMC dim=64 reg=0.0001 live_neg=False best_epoch=150 NDCG=0.3992 H1=0.2073 H10=0.6252 new=0.3938 rep=0.7779 156s
+FPMC dim=64 reg=0.001 live_neg=False best_epoch=150 NDCG=0.4151 H1=0.2195 H10=0.6435 new=0.4151 rep=0.7943 158s
+FPMC dim=64 reg=0.0001 live_neg=True best_epoch=150 NDCG=0.5435 H1=0.3199 H10=0.7860 new=0.5489 rep=0.9426 194s
+FPMC dim=64 reg=0.01 live_neg=False best_epoch=145 NDCG=0.3797 H1=0.1915 H10=0.6055 new=0.4043 rep=0.7384 159s
+FPMC dim=64 reg=0.001 live_neg=True best_epoch=150 NDCG=0.5568 H1=0.3268 H10=0.8063 new=0.5825 rep=0.9542 195s
+FPMC dim=64 reg=0.01 live_neg=True best_epoch=110 NDCG=0.5094 H1=0.2760 H10=0.7759 new=0.5751 rep=0.9084 164s

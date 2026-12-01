@@ -1,0 +1,22 @@
+rerank 73475
+val 72707
+weights: {'LiveRec:z': np.float32(0.226), 'LiveRec:lr': np.float32(-0.013), 'RepeatNet:z': np.float32(0.398), 'RepeatNet:lr': np.float32(-0.075), 'DIN:z': np.float32(-0.206), 'DIN:lr': np.float32(-0.196), 'FMLP-Rec:z': np.float32(0.393), 'FMLP-Rec:lr': np.float32(0.042), 'SASRec:z': np.float32(0.227), 'SASRec:lr': np.float32(0.017), 'NARM:z': np.float32(0.08), 'NARM:lr': np.float32(0.05), 'GRU4Rec:z': np.float32(0.131), 'GRU4Rec:lr': np.float32(0.008), 'LightGCN:z': np.float32(0.111), 'LightGCN:lr': np.float32(0.0), 'MF-BPR:z': np.float32(0.07), 'MF-BPR:lr': np.float32(-0.154)}
+greedy ['LiveRec'] 0.6152
+greedy ['LiveRec', 'RepeatNet'] 0.6287
+greedy ['LiveRec', 'RepeatNet', 'DIN'] 0.6335
+greedy ['LiveRec', 'RepeatNet', 'DIN', 'MF-BPR'] 0.6354
+greedy ['LiveRec', 'RepeatNet', 'DIN', 'MF-BPR', 'FMLP-Rec'] 0.6366
+                                                model  Hit@1  Hit@10  Hit@10-new  Hit@10-rep  NDCG@10
+                                              LiveRec 0.4148  0.8220      0.5833      0.9796   0.6152
+                                            RepeatNet 0.4085  0.8230      0.5619      0.9954   0.6129
+                                                  DIN 0.4056  0.8250      0.5796      0.9871   0.6117
+                                             FMLP-Rec 0.4041  0.8184      0.5864      0.9716   0.6066
+                                               SASRec 0.3915  0.8085      0.5854      0.9557   0.5938
+                                                 NARM 0.3822  0.8015      0.5786      0.9487   0.5853
+                                              GRU4Rec 0.3793  0.7998      0.5724      0.9499   0.5828
+                                             LightGCN 0.3568  0.7763      0.5583      0.9202   0.5594
+                                               MF-BPR 0.3559  0.8222      0.6004      0.9686   0.5825
+                                         mean z (all) 0.4272  0.8419      0.6268      0.9840   0.6314
+                                            RRF (all) 0.4131  0.8390      0.6235      0.9813   0.6222
+                                        learned (all) 0.4328  0.8450      0.6264      0.9893   0.6364
+learned greedy: LiveRec+RepeatNet+DIN+MF-BPR+FMLP-Rec 0.4344  0.8453      0.6248      0.9908   0.6372

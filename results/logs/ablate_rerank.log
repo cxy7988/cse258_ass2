@@ -1,0 +1,15 @@
+built (4409394, 37) 10s
+full (no leaky features) {'Hit@1': 0.4534, 'Hit@10': 0.8599, 'Hit@10-new': 0.6519, 'Hit@10-rep': 0.9973, 'NDCG@10': 0.6553} | seen: 0.653
+- base scores {'Hit@1': 0.4528, 'Hit@10': 0.8577, 'Hit@10-new': 0.6471, 'Hit@10-rep': 0.9968, 'NDCG@10': 0.6536} | seen: 0.6521
+- fused score {'Hit@1': 0.4539, 'Hit@10': 0.8594, 'Hit@10-new': 0.6504, 'Hit@10-rep': 0.9974, 'NDCG@10': 0.6552} | seen: 0.6532
+- user-item history {'Hit@1': 0.4407, 'Hit@10': 0.8543, 'Hit@10-new': 0.6424, 'Hit@10-rep': 0.9941, 'NDCG@10': 0.6447} | seen: 0.644
+- item static {'Hit@1': 0.4471, 'Hit@10': 0.8575, 'Hit@10-new': 0.6463, 'Hit@10-rep': 0.9969, 'NDCG@10': 0.6507} | seen: 0.6533
+- user/context {'Hit@1': 0.4539, 'Hit@10': 0.86, 'Hit@10-new': 0.6516, 'Hit@10-rep': 0.9976, 'NDCG@10': 0.6554} | seen: 0.6532
+only fused score {'Hit@1': 0.4345, 'Hit@10': 0.846, 'Hit@10-new': 0.6243, 'Hit@10-rep': 0.9924, 'NDCG@10': 0.6375} | seen: 0.6417
+only base scores {'Hit@1': 0.437, 'Hit@10': 0.8528, 'Hit@10-new': 0.6377, 'Hit@10-rep': 0.9948, 'NDCG@10': 0.6422} | seen: 0.6438
+no base model information at all {'Hit@1': 0.4214, 'Hit@10': 0.7296, 'Hit@10-new': 0.3228, 'Hit@10-rep': 0.9982, 'NDCG@10': 0.5785} | seen: 0.5857
++ leaky live-viewer features {'Hit@1': 0.4868, 'Hit@10': 0.8718, 'Hit@10-new': 0.6809, 'Hit@10-rep': 0.9979, 'NDCG@10': 0.6783} | seen: 0.6592
+pool size
+pool size N=20 (val recall 0.9005) {'Hit@1': 0.453, 'Hit@10': 0.8568, 'Hit@10-new': 0.6433, 'Hit@10-rep': 0.9977, 'NDCG@10': 0.6539} | seen: 0.652
+pool size N=100 (val recall 0.9611) {'Hit@1': 0.4525, 'Hit@10': 0.86, 'Hit@10-new': 0.6517, 'Hit@10-rep': 0.9974, 'NDCG@10': 0.6548} | seen: 0.6531
+DONE

@@ -1,0 +1,217 @@
+iALS Hit@1=0.1988 Hit@10=0.6584 Hit@10-new=0.4577 Hit@10-rep=0.7910 NDCG@10=0.4114 4s
+SLIST Hit@1=0.2746 Hit@10=0.7077 Hit@10-new=0.4370 Hit@10-rep=0.8864 NDCG@10=0.4829 77s
+SASRec ep1 loss=3.4345 Hit@1=0.3535 Hit@10=0.7838 Hit@10-new=0.5668 Hit@10-rep=0.9271 NDCG@10=0.5608 132s
+SASRec ep2 loss=2.6370 Hit@1=0.3763 Hit@10=0.8032 Hit@10-new=0.5853 Hit@10-rep=0.9470 NDCG@10=0.5830 273s
+SASRec ep3 loss=2.4821 Hit@1=0.3861 Hit@10=0.8070 Hit@10-new=0.5877 Hit@10-rep=0.9517 NDCG@10=0.5902 426s
+SASRec ep4 loss=2.3954 Hit@1=0.3855 Hit@10=0.8085 Hit@10-new=0.5870 Hit@10-rep=0.9548 NDCG@10=0.5909 605s
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 60, in train_torch
+    l.backward()
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/autograd/graph.py", line 979, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.02 GiB, other allocations: 45.63 GiB, max allowed: 47.74 GiB). Tried to allocate 96.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED SASRec
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 50, in loss
+    s = self.forward(b).masked_fill(~b["cmask"].unsqueeze(1), -1e9)
+        ^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 47, in forward
+    return self.dot(self.encode(b), b)
+                    ^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 63, in encode
+    return self.out(self.gru(x)[0][:, -1])
+                    ^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1440, in forward
+    result = _VF.gru(
+             ^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.10 GiB, other allocations: 45.63 GiB, max allowed: 47.74 GiB). Tried to allocate 3.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED GRU4Rec
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 50, in loss
+    s = self.forward(b).masked_fill(~b["cmask"].unsqueeze(1), -1e9)
+        ^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 47, in forward
+    return self.dot(self.encode(b), b)
+                    ^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 76, in encode
+    o = self.gru(x)[0]
+        ^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1440, in forward
+    result = _VF.gru(
+             ^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.10 GiB, other allocations: 45.63 GiB, max allowed: 47.74 GiB). Tried to allocate 3.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED NARM
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 50, in loss
+    s = self.forward(b).masked_fill(~b["cmask"].unsqueeze(1), -1e9)
+        ^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 47, in forward
+    return self.dot(self.encode(b), b)
+                    ^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 137, in encode
+    x = x + self.drop(self.ff[k](self.ln[2 * k + 1](x)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+            ^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.01 GiB, other allocations: 45.70 GiB, max allowed: 47.74 GiB). Tried to allocate 128.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED FMLP-Rec
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 173, in loss
+    lp = self.logp(b)
+         ^^^^^^^^^^^^
+  File "./live_rec/models.py", line 153, in logp
+    o = self.gru(x)[0]
+        ^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/rnn.py", line 1440, in forward
+    result = _VF.gru(
+             ^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.04 GiB, other allocations: 45.70 GiB, max allowed: 47.74 GiB). Tried to allocate 3.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED RepeatNet
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 224, in loss
+    s0, s1, top = self.scores(b)
+                  ^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 192, in scores
+    h = self.encode(b)
+        ^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 116, in encode
+    x = bl(x, am)
+        ^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 95, in forward
+    q, k, v = self.qkv(self.n1(x)).chunk(3, -1)
+              ^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.01 GiB, other allocations: 45.69 GiB, max allowed: 47.74 GiB). Tried to allocate 96.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED LiveRec
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 272, in loss
+    s = self.pair(b, allc.gather(1, col))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 244, in pair
+    ce = self.emb(cand)                                             # [N, K, d]
+         ^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ^^^^^^^^^^^^
+  File "~/miniforge3/envs/myenv/lib/python3.12/site-packages/torch/nn/functional.py", line 2615, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.01 GiB, other allocations: 45.69 GiB, max allowed: 47.74 GiB). Tried to allocate 65.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED DIN
+Traceback (most recent call last):
+  File "./run_models.py", line 172, in <module>
+    res, log = train_torch(nm, build(nm))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./run_models.py", line 59, in train_torch
+    l = m.loss(b)
+        ^^^^^^^^^
+  File "./live_rec/models.py", line 314, in loss
+    s = self.forward(b).masked_fill(~b["cmask"].unsqueeze(1), -1e9)
+        ^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 307, in forward
+    u, i = self.propagate() if self.training or self.cache is None else self.cache
+           ^^^^^^^^^^^^^^^^
+  File "./live_rec/models.py", line 300, in propagate
+    nu = torch.zeros_like(u).index_add(0, self.eu, i[self.ei] * self.w[:, None])
+                                                   ~^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 2.01 GiB, other allocations: 45.69 GiB, max allowed: 47.74 GiB). Tried to allocate 319.62 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+FAILED LightGCN
+ALL DONE

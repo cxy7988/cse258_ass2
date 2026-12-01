@@ -1,0 +1,51 @@
+== _nogap NO_GAP=1
+SASRec ep1 loss=3.4123 Hit@1=0.3541 Hit@10=0.7858 Hit@10-new=0.5699 Hit@10-rep=0.9283 NDCG@10=0.5616 122s mps=2.9GB
+SASRec ep2 loss=2.6332 Hit@1=0.3764 Hit@10=0.8031 Hit@10-new=0.5867 Hit@10-rep=0.9460 NDCG@10=0.5828 247s mps=2.9GB
+SASRec ep3 loss=2.4835 Hit@1=0.3853 Hit@10=0.8070 Hit@10-new=0.5885 Hit@10-rep=0.9512 NDCG@10=0.5894 371s mps=2.9GB
+SASRec ep4 loss=2.3990 Hit@1=0.3845 Hit@10=0.8087 Hit@10-new=0.5902 Hit@10-rep=0.9529 NDCG@10=0.5901 484s mps=2.9GB
+SASRec ep5 loss=2.3397 Hit@1=0.3879 Hit@10=0.8081 Hit@10-new=0.5856 Hit@10-rep=0.9550 NDCG@10=0.5919 597s mps=2.9GB
+SASRec ep6 loss=2.2913 Hit@1=0.3862 Hit@10=0.8066 Hit@10-new=0.5818 Hit@10-rep=0.9551 NDCG@10=0.5902 710s mps=2.9GB
+SASRec ep7 loss=2.2508 Hit@1=0.3879 Hit@10=0.8078 Hit@10-new=0.5831 Hit@10-rep=0.9561 NDCG@10=0.5914 822s mps=2.9GB
+== _h8 HIST_LEN=8
+SASRec ep1 loss=3.5623 Hit@1=0.3288 Hit@10=0.7526 Hit@10-new=0.5497 Hit@10-rep=0.8865 NDCG@10=0.5308 61s mps=1.8GB
+SASRec ep2 loss=2.7746 Hit@1=0.3468 Hit@10=0.7701 Hit@10-new=0.5659 Hit@10-rep=0.9049 NDCG@10=0.5500 122s mps=1.8GB
+SASRec ep3 loss=2.6254 Hit@1=0.3541 Hit@10=0.7739 Hit@10-new=0.5682 Hit@10-rep=0.9097 NDCG@10=0.5556 183s mps=1.8GB
+SASRec ep4 loss=2.5447 Hit@1=0.3553 Hit@10=0.7750 Hit@10-new=0.5696 Hit@10-rep=0.9107 NDCG@10=0.5567 243s mps=1.8GB
+SASRec ep5 loss=2.4873 Hit@1=0.3586 Hit@10=0.7748 Hit@10-new=0.5661 Hit@10-rep=0.9126 NDCG@10=0.5581 304s mps=1.8GB
+SASRec ep6 loss=2.4408 Hit@1=0.3545 Hit@10=0.7737 Hit@10-new=0.5645 Hit@10-rep=0.9119 NDCG@10=0.5555 365s mps=1.7GB
+SASRec ep7 loss=2.4025 Hit@1=0.3559 Hit@10=0.7732 Hit@10-new=0.5644 Hit@10-rep=0.9111 NDCG@10=0.5562 426s mps=1.7GB
+== _h16 HIST_LEN=16
+SASRec ep1 loss=3.4693 Hit@1=0.3459 Hit@10=0.7733 Hit@10-new=0.5584 Hit@10-rep=0.9153 NDCG@10=0.5512 77s mps=1.8GB
+SASRec ep2 loss=2.6773 Hit@1=0.3660 Hit@10=0.7912 Hit@10-new=0.5786 Hit@10-rep=0.9315 NDCG@10=0.5711 153s mps=1.8GB
+SASRec ep3 loss=2.5255 Hit@1=0.3748 Hit@10=0.7953 Hit@10-new=0.5805 Hit@10-rep=0.9371 NDCG@10=0.5775 230s mps=1.8GB
+SASRec ep4 loss=2.4416 Hit@1=0.3748 Hit@10=0.7959 Hit@10-new=0.5808 Hit@10-rep=0.9379 NDCG@10=0.5783 306s mps=1.8GB
+SASRec ep5 loss=2.3825 Hit@1=0.3792 Hit@10=0.7952 Hit@10-new=0.5767 Hit@10-rep=0.9395 NDCG@10=0.5805 383s mps=1.8GB
+SASRec ep6 loss=2.3350 Hit@1=0.3760 Hit@10=0.7944 Hit@10-new=0.5732 Hit@10-rep=0.9405 NDCG@10=0.5783 460s mps=1.8GB
+SASRec ep7 loss=2.2953 Hit@1=0.3773 Hit@10=0.7941 Hit@10-new=0.5733 Hit@10-rep=0.9399 NDCG@10=0.5788 536s mps=1.8GB
+== _h64 HIST_LEN=64
+SASRec ep1 loss=3.4218 Hit@1=0.3589 Hit@10=0.7878 Hit@10-new=0.5742 Hit@10-rep=0.9289 NDCG@10=0.5654 185s mps=4.1GB
+SASRec ep2 loss=2.6254 Hit@1=0.3813 Hit@10=0.8062 Hit@10-new=0.5934 Hit@10-rep=0.9468 NDCG@10=0.5873 370s mps=4.1GB
+SASRec ep3 loss=2.4690 Hit@1=0.3875 Hit@10=0.8110 Hit@10-new=0.5966 Hit@10-rep=0.9525 NDCG@10=0.5929 555s mps=4.1GB
+SASRec ep4 loss=2.3816 Hit@1=0.3893 Hit@10=0.8125 Hit@10-new=0.5977 Hit@10-rep=0.9544 NDCG@10=0.5949 740s mps=4.1GB
+SASRec ep5 loss=2.3201 Hit@1=0.3950 Hit@10=0.8135 Hit@10-new=0.5967 Hit@10-rep=0.9566 NDCG@10=0.5981 926s mps=4.1GB
+SASRec ep6 loss=2.2705 Hit@1=0.3921 Hit@10=0.8116 Hit@10-new=0.5926 Hit@10-rep=0.9561 NDCG@10=0.5959 1111s mps=4.1GB
+SASRec ep7 loss=2.2293 Hit@1=0.3963 Hit@10=0.8130 Hit@10-new=0.5941 Hit@10-rep=0.9575 NDCG@10=0.5989 1297s mps=5.1GB
+SASRec ep8 loss=2.1947 Hit@1=0.3939 Hit@10=0.8124 Hit@10-new=0.5918 Hit@10-rep=0.9581 NDCG@10=0.5976 1482s mps=4.1GB
+SASRec ep9 loss=2.1650 Hit@1=0.3918 Hit@10=0.8107 Hit@10-new=0.5877 Hit@10-rep=0.9580 NDCG@10=0.5960 1667s mps=4.1GB
+== _noTI NO_CAND_TI=1
+LiveRec ep1 loss=6.8359 Hit@1=0.3427 Hit@10=0.7685 Hit@10-new=0.5455 Hit@10-rep=0.9157 NDCG@10=0.5471 203s mps=5.3GB
+LiveRec ep2 loss=5.2430 Hit@1=0.3735 Hit@10=0.7966 Hit@10-new=0.5745 Hit@10-rep=0.9432 NDCG@10=0.5785 407s mps=5.3GB
+LiveRec ep3 loss=4.8576 Hit@1=0.3837 Hit@10=0.8050 Hit@10-new=0.5848 Hit@10-rep=0.9504 NDCG@10=0.5875 611s mps=5.3GB
+LiveRec ep4 loss=4.6613 Hit@1=0.3879 Hit@10=0.8088 Hit@10-new=0.5883 Hit@10-rep=0.9543 NDCG@10=0.5923 815s mps=5.4GB
+LiveRec ep5 loss=4.5269 Hit@1=0.3928 Hit@10=0.8095 Hit@10-new=0.5872 Hit@10-rep=0.9562 NDCG@10=0.5953 1018s mps=5.3GB
+LiveRec ep6 loss=4.4229 Hit@1=0.3883 Hit@10=0.8092 Hit@10-new=0.5849 Hit@10-rep=0.9574 NDCG@10=0.5927 1222s mps=5.3GB
+LiveRec ep7 loss=4.3371 Hit@1=0.3908 Hit@10=0.8081 Hit@10-new=0.5818 Hit@10-rep=0.9574 NDCG@10=0.5930 1424s mps=5.3GB
+== _raw DATA_FILE=./data/100k_a.csv
+SASRec ep1 loss=3.5965 Hit@1=0.3390 Hit@10=0.7512 Hit@10-new=0.5143 Hit@10-rep=0.9249 NDCG@10=0.5375 143s mps=2.7GB
+SASRec ep2 loss=2.7025 Hit@1=0.3598 Hit@10=0.7658 Hit@10-new=0.5302 Hit@10-rep=0.9387 NDCG@10=0.5562 285s mps=2.6GB
+SASRec ep3 loss=2.4555 Hit@1=0.3675 Hit@10=0.7688 Hit@10-new=0.5282 Hit@10-rep=0.9453 NDCG@10=0.5616 427s mps=2.6GB
+SASRec ep4 loss=2.3234 Hit@1=0.3688 Hit@10=0.7665 Hit@10-new=0.5252 Hit@10-rep=0.9435 NDCG@10=0.5610 570s mps=2.6GB
+SASRec ep5 loss=2.2357 Hit@1=0.3689 Hit@10=0.7671 Hit@10-new=0.5220 Hit@10-rep=0.9469 NDCG@10=0.5619 712s mps=2.6GB
+SASRec ep6 loss=2.1695 Hit@1=0.3685 Hit@10=0.7645 Hit@10-new=0.5176 Hit@10-rep=0.9456 NDCG@10=0.5600 854s mps=2.6GB
+SASRec ep7 loss=2.1172 Hit@1=0.3676 Hit@10=0.7654 Hit@10-new=0.5166 Hit@10-rep=0.9480 NDCG@10=0.5601 996s mps=2.6GB
+ABL_DONE
