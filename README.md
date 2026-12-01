@@ -1,48 +1,111 @@
-# CSE 258 Assignment 2：Twitch 下一个主播推荐
+# CSE 258 Assignment 2：Twitch 直播推荐
 
-任务 1：给定用户的观看历史，预测其下一个会看的主播。
+给定用户的观看历史和某一时刻正在直播的主播，对在线主播排序，预测用户接下来看谁。
 
-## 目录结构
+测试集结果（NDCG@10）：baseline（REP，最近 32 条历史）.479，最好的单模型 LiveRec .610，融合 5 个模型 .629，**融合 + 重排 .652**。完整结果、消融和注意事项见 [results/SUMMARY.md](results/SUMMARY.md)。
 
-| 路径 | 说明 |
+## 目录
+
+```
+├── live_rec/             核心代码（库）
+├── data/                 数据
+├── results/              所有结果
+├── server/               在 UCSD DSMLP 上跑 GPU 任务的脚本
+├── *.py / *.sh           各步骤的运行脚本
+├── Assignment 2.pdf      作业说明
+├── recsys21b.pdf         参考论文
+└── agent.md              给 AI 助手的规则（GPU 用完要释放）
+```
+
+### `live_rec/`
+
+| 文件 | 作用 |
 |---|---|
-| `Assignment 2.pdf` | 作业说明 |
-| `data_split/` | 按时间切分好的数据（见下） |
-| `task1_split.py` | 任务 1 的模型、调参和测试 |
-| `export_split.py` | 由原始 `100k_a.csv` 重新生成 `data_split/` |
-| `task1_split_results/` | `task1_split.py` 的输出，说明见该目录的 README |
+| `data.py` | 读数据；算出每个时间步有哪些主播在线；时间切分 |
+| `seqdata.py` | 为每条记录取最近 32 条历史，按时间步组成训练 batch |
+| `evaluation.py` | 排序与指标（Hit@1、Hit@10、Hit@10‑new、Hit@10‑rep、NDCG@10） |
+| `baselines.py` | REP（个人历史）、POP、POP‑live、MF‑BPR |
+| `models.py` | 神经网络模型：GRU4Rec、NARM、SASRec、FMLP‑Rec、RepeatNet、LiveRec、DIN、LightGCN |
+| `zoo.py` | 载入训练好的模型，给（查询，在线主播）打分 |
+| `stack.py` | 处理导出的分数：名次、指标、按查询标准化 |
+| `rerank_data.py` | 重排的候选池和特征 |
 
-`100k_a.csv`（109 MB）超过 GitHub 单文件上限，不在仓库里。没有它时，`task1_split.py` 会自动读取 `data_split/`；只有 `export_split.py` 必须有它。
+### 运行脚本
 
-## 数据切分
+| 文件 | 作用 |
+|---|---|
+| `check_eval.py` | 用暴力方法核对评估代码 |
+| `tune_baselines.py` | 用 REP 选滑动窗口，调 MF‑BPR |
+| `run_models.py` | 训练 8 个神经网络模型，在 val 上早停 |
+| `run_tune.py` | 试几个模型的其他超参 |
+| `export_scores.py` | 把模型在 rerank / val / test 上的分数存成数组 |
+| `fusion.py` | 融合模型：权重在 train_rerank 拟合，成员在 val 上选 |
+| `rerank_models.py` | 训练 11 个重排模型，在 val 上比较 |
+| `tune_rerank.py` | 调重排模型，做集成 |
+| `ablate_rerank.py` | 重排的特征和候选池消融 |
+| `run_ablation.sh` | 基础模型消融（历史长度、时间信息、不过滤主播） |
+| `run_stage2.sh` | 依次跑融合、重排、调优、消融 |
+| `final_eval.py` | 最终评估；`test` 的结果已存在时拒绝重跑 |
 
-按开始时间排序，时间单位推断为 10 分钟（待对照数据集官方说明确认）。
+### `data/`
 
-| 文件 | 记录数 | 开始时间步 |
-|---|---|---|
-| `train.csv.gz` | 2,441,054 | 0–4993 |
-| `val.csv.gz` | 304,897 | 4994–5570 |
-| `test.csv.gz` | 305,782 | 5571–6147 |
-| `val_cases.csv.gz` | 64,621 | 验证题目：每个用户在验证时段的第一条记录 |
-| `test_cases.csv.gz` | 63,745 | 测试题目：每个用户在测试时段的第一条记录 |
+| 文件 | 内容 |
+|---|---|
+| `100k_a_filtered.csv` | 过滤后的全部记录（Git LFS）；代码默认读它 |
+| `100k_a_filtered_split/` | 上面的数据按时间切成的 4 份 |
+| `DataDescription.docx` | 数据说明 |
 
-列：`user_id, stream_id, streamer, start, stop, row`。列名为推断所加（原文件无表头），`row` 是原文件行号（从 0 开始）。读取：`pd.read_csv('data_split/train.csv.gz')`。
+列依次为 `user, stream, streamer, start, stop`，没有表头；时间单位是 10 分钟一步。过滤规则是去掉交互少于 5 次的用户和少于 3 次的主播。未过滤的 `100k_a.csv` 不在仓库里，只有 `run_ablation.sh` 的"不过滤主播"实验需要它。
 
-## 评估约定
+| 切分 | 时间步 | 条数 | 用途 |
+|---|---|---|---|
+| train_main | 0–5715 | 2,695,414 | 训练基础模型 |
+| train_rerank | 5716–5859 | 73,475 | 训练融合和重排 |
+| val | 5860–6003 | 72,707 | 选模型、早停 |
+| test | 6004–6147 | 74,370 | 最终评估 |
 
-- 用 train 训练、val 调参（选 NDCG@10 最高的参数）；再用 train + val 重训，在测试题目上评估。
-- 测试集不用于调参或选模型。
-- 在训练时出现过的全部主播中排序，不过滤用户看过的主播（重复观看也是有效答案）。
-- 新用户或推荐不足 10 个时，用全局热门补足；训练中没出现过的主播记为未命中。
-- 指标：Hit@1、Hit@10、NDCG@10、MRR@10，并按“看过 / 没看过的主播”分别报告 Hit@10。
-- baseline 为个人历史：按观看次数排序，次数相同时最近看过的优先。
+### `results/`
+
+| 文件 | 内容 |
+|---|---|
+| `SUMMARY.md` | 结果总结，先看这个 |
+| `final_test.csv`、`final_val.csv` | 所有模型的最终指标；`*_bootstrap.csv` 是差值的置信区间，`*_ranks.npz` 是每个查询的名次 |
+| `models/` | 每个基础模型的 val 指标和逐轮记录（SLIST、iALS 已弃用，只留下指标） |
+| `models_abl/`、`tune/` | 基础模型消融、调优结果 |
+| `val_window.csv` | 滑动窗口 8/16/24/32 的比较 |
+| `fusion.json`、`fusion_val.csv` | 融合的成员、权重和 val 指标 |
+| `rerank_base.json` | 重排用到的 9 个基础模型 |
+| `rerank/` | 重排的 val 指标、消融；`*.npy` 是 val 预测（LFS） |
+| `ckpt/` | 训练好的模型（LFS） |
+| `scores/` | 各模型的分数数组（LFS，约 5.6 GB） |
+| `logs/` | 运行日志 |
+| `archive_11models/` | 删掉 SLIST 和 iALS 之前的结果 |
+
+## 下载
+
+权重和分数合计约 6.6 GB，用 Git LFS 存放。只要代码和表格：
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/cxy7988/cse258_ass2.git
+```
+
+之后按需下载，比如只要数据和权重：
+
+```bash
+git lfs pull --include "data/*,results/ckpt/*"
+```
 
 ## 运行
 
-依赖：`numpy pandas scipy numba torch implicit`
-
 ```bash
-export OPENBLAS_NUM_THREADS=1
-python3 task1_split.py tune
-python3 task1_split.py test
+pip install -r requirements.txt
 ```
+
+从头复现的顺序（有 GPU 时自动使用 CUDA 或 Apple MPS）：
+
+1. `python check_eval.py`
+2. `python tune_baselines.py`
+3. `python run_models.py`
+4. `python export_scores.py rerank LiveRec RepeatNet DIN FMLP-Rec SASRec NARM GRU4Rec LightGCN MF-BPR`，再把 `rerank` 换成 `val`、`test` 各跑一次
+5. `./run_stage2.sh`
+6. `python final_eval.py val`，然后 `python final_eval.py test`
